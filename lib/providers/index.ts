@@ -1,0 +1,1 @@
+export { createAuthentikProvider } from "./authentik";

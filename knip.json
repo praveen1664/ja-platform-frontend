@@ -1,0 +1,33 @@
+{
+  "$schema": "https://unpkg.com/knip@5/schema.json",
+  "entry": [
+    "app/**/*.tsx",
+    "app/**/*.ts",
+    "!app/**/*.test.{ts,tsx}",
+    "!app/**/*.spec.{ts,tsx}",
+    "lib/services/index.ts",
+    "lib/secrets/index.ts",
+    "lib/types/index.ts"
+  ],
+  "project": [
+    "**/*.{ts,tsx}",
+    "!**/*.test.{ts,tsx}",
+    "!**/*.spec.{ts,tsx}"
+  ],
+  "ignore": [
+    "**/*.test.{ts,tsx}",
+    "**/*.spec.{ts,tsx}",
+    ".next/**",
+    "node_modules/**",
+    "build/**",
+    "dist/**"
+  ],
+  "ignoreDependencies": [],
+  "ignoreExportsUsedInFile": true,
+  "includeEntryExports": false,
+  "exclude": [
+    "types",
+    "nsTypes",
+    "duplicates"
+  ]
+}

@@ -1,0 +1,17 @@
+# pnpm 10 reads dependency overrides here, not from the package.json "pnpm" field
+# (which it now deprecates/ignores). See https://pnpm.io/settings
+overrides:
+  ajv@<6.14.0: ">=6.14.0"
+  eslint>ajv: ^6.12.4
+  "@eslint/eslintrc>ajv": ^6.12.4
+  # codemirror pinned to dedupe: @uiw/react-codemirror pulls different versions
+  # via transitive deps, breaking instanceof checks. Bump both together.
+  "@codemirror/state": 6.7.1
+  "@codemirror/view": 6.43.6
+  # sharp forced >=0.35.0 to clear GHSA-f88m-g3jw-g9cj (libvips HIGH CVEs) at the
+  # Trivy image gate; sharp is transitive via next's image optimization.
+  sharp: ">=0.35.0"
+  # eslint-plugin-react-hooks held at 7.0.1 (transitive via eslint-config-next's
+  # "^7.0.0"). 7.1.x adds react-hooks/set-state-in-effect, which errors on six
+  # pre-existing components. Unpin once those are refactored.
+  eslint-plugin-react-hooks: 7.0.1

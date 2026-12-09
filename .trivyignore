@@ -1,0 +1,3 @@
+# zlib buffer overflow — fixed in 1.3.2-r0 (Alpine edge only).
+# Alpine 3.21 still ships 1.3.1-r2. Remove once Alpine 3.21 backports the fix.
+CVE-2026-22184

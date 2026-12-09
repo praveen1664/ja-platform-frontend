@@ -1,0 +1,28 @@
+repos:
+  # Basic file hygiene (fast, language-agnostic)
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-added-large-files
+
+  # All checks via Makefile (mirrors CI)
+  - repo: local
+    hooks:
+      - id: lint
+        name: Run linting checks (knip, eslint, tsc)
+        entry: make lint
+        language: system
+        pass_filenames: false
+      - id: test
+        name: Run tests (make test)
+        entry: make test
+        language: system
+        pass_filenames: false
+      - id: build
+        name: Build (make build)
+        entry: make build
+        language: system
+        pass_filenames: false
